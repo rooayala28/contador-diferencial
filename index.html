@@ -6,6 +6,8 @@
 <title>Contador diferencial</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-light-192.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-dark-192.png" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diferencial">
@@ -933,6 +935,22 @@ body.xmas .tabbar{overflow:visible}
 /* 100/200 en modo oscuro: píldora blanca brillante (también con modo elegido en Ajustes) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.v-mech) .head .seg-ctl .thumb{background:linear-gradient(180deg,#fff,rgba(255,255,255,.78))!important;box-shadow:inset 0 0 0 1px #fff,0 0 14px 3px rgba(255,255,255,.75),0 0 4px #fff,0 4px 10px -4px rgba(0,0,0,.5)!important}}
 :root[data-theme="dark"] body:not(.v-mech) .head .seg-ctl .thumb{background:linear-gradient(180deg,#fff,rgba(255,255,255,.78))!important;box-shadow:inset 0 0 0 1px #fff,0 0 14px 3px rgba(255,255,255,.75),0 0 4px #fff,0 4px 10px -4px rgba(0,0,0,.5)!important}
+
+/* v16: Liquid Glass casi transparente en barras + píldora hundida (inset) */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar,:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl,:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs,:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl,:root:not([data-theme="dark"]) body:not(.v-mech) .vctl,:root:not([data-theme="dark"]) body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.34),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%,rgba(255,255,255,.16)),rgba(255,255,255,.015)!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 2px 1px -1px #fff,inset 0 -3px 5px -2px rgba(255,255,255,.9),inset 2px 0 3px -2px rgba(255,255,255,.8),inset -2px 0 3px -2px rgba(255,255,255,.6),inset 0 0 16px rgba(255,255,255,.22),inset 0 -12px 18px -12px rgba(30,50,80,.2),0 16px 26px -12px rgba(20,30,50,.34),0 2px 5px -2px rgba(20,30,50,.22)!important;}
+:root:not([data-theme="dark"]) body:not(.v-mech) .thumb,:root:not([data-theme="dark"]) body:not(.v-mech) .gthumb,:root:not([data-theme="dark"]) body:not(.v-mech) .head .seg-ctl .thumb,:root:not([data-theme="dark"]) body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(20,30,50,.17),rgba(20,30,50,.07) 55%,rgba(20,30,50,.03))!important;box-shadow:inset 0 3px 6px -1px rgba(20,30,50,.40),inset 0 1px 2px rgba(20,30,50,.32),inset 2px 0 4px -2px rgba(20,30,50,.18),inset -2px 0 4px -2px rgba(20,30,50,.12),inset 0 -1.5px 1px -.5px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button[aria-current="page"],:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button[aria-selected="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button.scrub{color:#0E6B47!important;text-shadow:none!important;}
+}
+:root[data-theme="light"] body:not(.v-mech) .tabbar,:root[data-theme="light"] body:not(.v-mech) .mode-ctl,:root[data-theme="light"] body:not(.v-mech) .subtabs,:root[data-theme="light"] body:not(.v-mech) .seg-ctl,:root[data-theme="light"] body:not(.v-mech) .vctl,:root[data-theme="light"] body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.34),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%,rgba(255,255,255,.16)),rgba(255,255,255,.015)!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 2px 1px -1px #fff,inset 0 -3px 5px -2px rgba(255,255,255,.9),inset 2px 0 3px -2px rgba(255,255,255,.8),inset -2px 0 3px -2px rgba(255,255,255,.6),inset 0 0 16px rgba(255,255,255,.22),inset 0 -12px 18px -12px rgba(30,50,80,.2),0 16px 26px -12px rgba(20,30,50,.34),0 2px 5px -2px rgba(20,30,50,.22)!important;}
+:root[data-theme="light"] body:not(.v-mech) .thumb,:root[data-theme="light"] body:not(.v-mech) .gthumb,:root[data-theme="light"] body:not(.v-mech) .head .seg-ctl .thumb,:root[data-theme="light"] body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(20,30,50,.17),rgba(20,30,50,.07) 55%,rgba(20,30,50,.03))!important;box-shadow:inset 0 3px 6px -1px rgba(20,30,50,.40),inset 0 1px 2px rgba(20,30,50,.32),inset 2px 0 4px -2px rgba(20,30,50,.18),inset -2px 0 4px -2px rgba(20,30,50,.12),inset 0 -1.5px 1px -.5px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+:root[data-theme="light"] body:not(.v-mech) .tabbar button[aria-current="page"],:root[data-theme="light"] body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .subtabs button[aria-selected="true"],:root[data-theme="light"] body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .tabbar button.scrub,:root[data-theme="light"] body:not(.v-mech) .mode-ctl button.scrub,:root[data-theme="light"] body:not(.v-mech) .subtabs button.scrub,:root[data-theme="light"] body:not(.v-mech) .seg-ctl button.scrub{color:#0E6B47!important;text-shadow:none!important;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.v-mech) .tabbar,:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl,:root:not([data-theme="light"]) body:not(.v-mech) .subtabs,:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl,:root:not([data-theme="light"]) body:not(.v-mech) .vctl,:root:not([data-theme="light"]) body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.16),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 50%,rgba(255,255,255,.08)),rgba(255,255,255,.01)!important;border-color:rgba(255,255,255,.34)!important;box-shadow:inset 0 2px 1px -1px rgba(255,255,255,.8),inset 0 -3px 5px -2px rgba(255,255,255,.4),inset 2px 0 3px -2px rgba(255,255,255,.4),inset -2px 0 3px -2px rgba(255,255,255,.25),inset 0 0 16px rgba(255,255,255,.07),inset 0 -12px 18px -12px rgba(0,0,0,.45),0 16px 28px -12px rgba(0,0,0,.75),0 2px 5px -2px rgba(0,0,0,.5)!important;}
+:root:not([data-theme="light"]) body:not(.v-mech) .thumb,:root:not([data-theme="light"]) body:not(.v-mech) .gthumb,:root:not([data-theme="light"]) body:not(.v-mech) .head .seg-ctl .thumb,:root:not([data-theme="light"]) body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(0,0,0,.50),rgba(0,0,0,.28) 60%,rgba(0,0,0,.18))!important;box-shadow:inset 0 3px 6px -1px rgba(0,0,0,.85),inset 0 1px 2px rgba(0,0,0,.75),inset 2px 0 4px -2px rgba(0,0,0,.5),inset -2px 0 4px -2px rgba(0,0,0,.4),inset 0 -1.5px 1px -.5px rgba(255,255,255,.38),0 1px 0 rgba(255,255,255,.2)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+:root:not([data-theme="light"]) body:not(.v-mech) .tabbar button[aria-current="page"],:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .subtabs button[aria-selected="true"],:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .tabbar button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .subtabs button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl button.scrub{color:#fff!important;text-shadow:0 0 8px rgba(255,255,255,.35)!important;}
+}
+:root[data-theme="dark"] body:not(.v-mech) .tabbar,:root[data-theme="dark"] body:not(.v-mech) .mode-ctl,:root[data-theme="dark"] body:not(.v-mech) .subtabs,:root[data-theme="dark"] body:not(.v-mech) .seg-ctl,:root[data-theme="dark"] body:not(.v-mech) .vctl,:root[data-theme="dark"] body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.16),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 50%,rgba(255,255,255,.08)),rgba(255,255,255,.01)!important;border-color:rgba(255,255,255,.34)!important;box-shadow:inset 0 2px 1px -1px rgba(255,255,255,.8),inset 0 -3px 5px -2px rgba(255,255,255,.4),inset 2px 0 3px -2px rgba(255,255,255,.4),inset -2px 0 3px -2px rgba(255,255,255,.25),inset 0 0 16px rgba(255,255,255,.07),inset 0 -12px 18px -12px rgba(0,0,0,.45),0 16px 28px -12px rgba(0,0,0,.75),0 2px 5px -2px rgba(0,0,0,.5)!important;}
+:root[data-theme="dark"] body:not(.v-mech) .thumb,:root[data-theme="dark"] body:not(.v-mech) .gthumb,:root[data-theme="dark"] body:not(.v-mech) .head .seg-ctl .thumb,:root[data-theme="dark"] body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(0,0,0,.50),rgba(0,0,0,.28) 60%,rgba(0,0,0,.18))!important;box-shadow:inset 0 3px 6px -1px rgba(0,0,0,.85),inset 0 1px 2px rgba(0,0,0,.75),inset 2px 0 4px -2px rgba(0,0,0,.5),inset -2px 0 4px -2px rgba(0,0,0,.4),inset 0 -1.5px 1px -.5px rgba(255,255,255,.38),0 1px 0 rgba(255,255,255,.2)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+:root[data-theme="dark"] body:not(.v-mech) .tabbar button[aria-current="page"],:root[data-theme="dark"] body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root[data-theme="dark"] body:not(.v-mech) .subtabs button[aria-selected="true"],:root[data-theme="dark"] body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root[data-theme="dark"] body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root[data-theme="dark"] body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root[data-theme="dark"] body:not(.v-mech) .tabbar button.scrub,:root[data-theme="dark"] body:not(.v-mech) .mode-ctl button.scrub,:root[data-theme="dark"] body:not(.v-mech) .subtabs button.scrub,:root[data-theme="dark"] body:not(.v-mech) .seg-ctl button.scrub{color:#fff!important;text-shadow:0 0 8px rgba(255,255,255,.35)!important;}
 </style>
 </head>
 <body class="counting">
@@ -1074,8 +1092,8 @@ body.xmas .tabbar{overflow:visible}
       <h1>Ajustes</h1>
       <button class="btn primary" id="setBack" type="button">Listo</button>
     </div>
-    <h2>Temporada</h2>
-    <div class="setrow"><div><strong>Tema de temporada</strong><span>Decoración especial sobre la vista elegida.</span></div><div class="vctl" id="setSeason" role="group" aria-label="Tema de temporada"><button type="button" data-v="none">Ninguno</button><button type="button" data-v="xmas">Navidad</button></div></div>
+    <h2 style="display:none">Temporada</h2>
+    <div class="setrow" style="display:none"><div><strong>Tema de temporada</strong><span>Decoración especial sobre la vista elegida.</span></div><div class="vctl" id="setSeason" role="group" aria-label="Tema de temporada"><button type="button" data-v="none">Ninguno</button><button type="button" data-v="xmas">Navidad</button></div></div>
 
     <h2>Apariencia</h2>
     <div class="setrow"><div><strong>Modo</strong><span>Sistema sigue el modo claro u oscuro del iPhone.</span></div><div class="vctl" id="setTheme" role="group" aria-label="Apariencia"><button type="button" data-v="auto">Sistema</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Oscuro</button></div></div>
@@ -1638,7 +1656,7 @@ function celebrate(list){
   const big=$("big");big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop");
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   if(!SP.length)return;
-  const dpr=Math.min(window.devicePixelRatio||1,3),W=innerWidth,H=innerHeight;
+  const dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
   const cv=document.createElement("canvas");cv.className="fx";cv.width=W*dpr;cv.height=H*dpr;
   document.body.appendChild(cv);
   const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
@@ -1672,7 +1690,7 @@ function celebrate(list){
       ctx.save();ctx.globalAlpha=fade;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
       ctx.drawImage(p.img,-s/2,-s/2,s,s);ctx.restore();
     }
-    if(alive)requestAnimationFrame(frame);else cv.remove();
+    if(alive)requestAnimationFrame(frame);else{cv.width=cv.height=0;cv.remove();}
   }
   requestAnimationFrame(t=>{last=t;frame(t);});
 }
@@ -1854,6 +1872,7 @@ function renderBig(t){
 }
 function render(){
   const {t,wbc,nrbc100,wbcCorr}=calc();
+  const V=curView(),onRes=V==="res";
   renderBig(t);
   const done=t>=S.meta;
   $("bar").classList.toggle("done",done);
@@ -1881,22 +1900,23 @@ function render(){
     const pct=t?n*100/t:NaN;
     $("p-"+c.id).textContent=t?fmt(pct,1)+" %":"";
     const abs=pct*wbcCorr/100;
-    rows+=`<tr><td><span class="tc"><img class="tthumb" src="${ARTURL[c.id].clean}" alt="">${LONG[c.id]}</span></td><td>${n}</td><td>${t?fmt(pct,1):"—"}</td><td>${Number.isFinite(wbcCorr)&&t?absNum(abs):"—"}</td></tr>`;
+    if(onRes)rows+=`<tr><td><span class="tc"><img class="tthumb" src="${ARTURL[c.id].clean}" alt="">${LONG[c.id]}</span></td><td>${n}</td><td>${t?fmt(pct,1):"—"}</td><td>${Number.isFinite(wbcCorr)&&t?absNum(abs):"—"}</td></tr>`;
   });
-  rows+=`<tr><td><span class="tc"><img class="tthumb" src="${ARTURL.nrbc.clean}" alt="">nRBC (por 100 leucocitos)</span></td><td>${S.counts.nrbc}</td><td>${t?fmt(nrbc100,1):"—"}</td><td></td></tr>`;
-  rows+=`<tr class="total"><td>Total leucocitos</td><td>${t}</td><td>${t?"100.0":"—"}</td><td>${Number.isFinite(wbcCorr)?absNum(wbcCorr):"—"}</td></tr>`;
-  $("thAbs").textContent=absU();
-  $("tbody").innerHTML=rows;
+  if(onRes)rows+=`<tr><td><span class="tc"><img class="tthumb" src="${ARTURL.nrbc.clean}" alt="">nRBC (por 100 leucocitos)</span></td><td>${S.counts.nrbc}</td><td>${t?fmt(nrbc100,1):"—"}</td><td></td></tr>`;
+  if(onRes)rows+=`<tr class="total"><td>Total leucocitos</td><td>${t}</td><td>${t?"100.0":"—"}</td><td>${Number.isFinite(wbcCorr)?absNum(wbcCorr):"—"}</td></tr>`;
+  if(onRes){$("thAbs").textContent=absU();
+  $("tbody").innerHTML=rows;}
 
   let note="";
   if(!Number.isFinite(wbc))note="Escribe el WBC del equipo para calcular los valores absolutos.";
   else if(S.counts.nrbc>0)note=`Corrección por nRBC: ${fmt(wbc,2)} × 100 / (100 + ${fmt(nrbc100,1)}) = ${absStr(wbcCorr)}. Los absolutos usan el WBC corregido.`;
   else note="Sin nRBC: los absolutos usan el WBC del equipo.";
-  $("wbcnote").textContent=note;
+  if(onRes)$("wbcnote").textContent=note;
 
-  renderMorph();
-  renderParas();
-  syncOut();
+  /* Solo se dibuja lo que se está viendo; lo demás se arma al entrar a esa pestaña (showView llama a render) */
+  if(V==="count"&&MODE==="morf")renderMorph();
+  if(V==="para")renderParas();
+  if(onRes)syncOut();
 }
 
 /* Mantiene al día el texto del reporte y el enlace de WhatsApp (iOS lee el enlace antes del toque) */
@@ -1946,7 +1966,7 @@ function showView(){
   if(v!=="count")window.scrollTo(0,0);
   if(v==="hist")renderHist();
   if(document.body.classList.contains("xmas"))setTimeout(()=>garlands(true),80);
-  if(v==="para"||v==="set")setTimeout(render,0);
+  render();setTimeout(render,0);
 }
 const fdate=t=>new Date(t).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"});
 function renderHist(){
@@ -2453,8 +2473,10 @@ ${[0,52,104].map(x=>`<ellipse cx="${x+22}" cy="40" rx="15" ry="6"/><circle cx="$
   const fly=()=>{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.style.top=(8+Math.random()*22)+"vh";s.classList.remove("fly");void s.offsetWidth;s.classList.add("fly");};
   setTimeout(fly,5000);santaT=setInterval(fly,45000);
 }
+/* Temas de temporada bloqueados por ahora. Para reactivar en diciembre: SEASONS_ENABLED=true y quitar display:none del bloque Temporada en Ajustes */
+const SEASONS_ENABLED=false;
 function applySeason(){
-  const on=AJ.season==="xmas";document.body.classList.toggle("xmas",on);
+  const on=SEASONS_ENABLED&&AJ.season==="xmas";document.body.classList.toggle("xmas",on);
   let sn=document.getElementById("snow");
   if(on&&!sn){
     sn=document.createElement("div");sn.id="snow";sn.setAttribute("aria-hidden","true");
