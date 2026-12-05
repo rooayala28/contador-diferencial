@@ -1269,7 +1269,7 @@ const fmt=(n,d)=>Number.isFinite(n)?n.toFixed(d):"—";
 let ac=null;
 function beep(freq,dur,when=0){
   try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    audio();
     const o=ac.createOscillator(),g=ac.createGain();
     o.frequency.value=freq;o.type="sine";
     g.gain.setValueAtTime(.12,ac.currentTime+when);
@@ -1295,15 +1295,32 @@ function pluck(freq,when=0,dur=.35,vol=.16){
   }catch(e){}
 }
 /* Audio robusto: reanuda el contexto si iOS lo suspendió o interrumpió, y suena aunque el iPhone esté en silencio */
+/* iOS a veces deja el contexto "running" pero mudo (reloj congelado) o lo interrumpe tras un rato:
+   se detecta y se crea uno nuevo dentro del mismo toque */
+let acWall=0,acCt=0;
+function audioDead(){
+  if(!ac)return false;
+  if(ac.state==="closed"||ac.state==="interrupted"||ac.__broken)return true;
+  const now=performance.now(),gap=now-acWall;
+  if(acWall&&gap>45000)return true;                                   /* mucho rato sin sonar: contexto fresco */
+  if(ac.state==="running"&&acWall&&gap>400&&ac.currentTime-acCt<Math.min(.05,gap/4000))return true; /* reloj detenido */
+  return false;
+}
 function audio(){
-  if(ac&&(ac.state==="closed"||ac.__broken)){try{ac.close();}catch(e){}ac=null;try{noiseBuf=null;}catch(e){}}
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();try{applyAudioSession();}catch(e){}}
+  if(audioDead()){try{ac.close();}catch(e){}ac=null;try{noiseBuf=null;}catch(e){}}
+  if(!ac){
+    const c=new (window.AudioContext||window.webkitAudioContext)();ac=c;
+    try{c.onstatechange=()=>{if(c.state==="interrupted")c.__broken=true;};}catch(e){}
+    try{applyAudioSession();}catch(e){}
+  }
   if(ac.state!=="running"&&ac.resume){const c=ac;c.resume().catch(()=>{});setTimeout(()=>{if(c.state!=="running")c.__broken=true;},450);}
+  acWall=performance.now();acCt=ac.currentTime;
   return ac;
 }
 function applyAudioSession(){try{if(navigator.audioSession)navigator.audioSession.type=AJ.silent?"playback":"ambient";}catch(e){}}
 applyAudioSession();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac&&ac.state!=="running"){const c=ac;c.resume().catch(()=>{});setTimeout(()=>{if(c.state!=="running")c.__broken=true;},450);}});
+let hidAt=0;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hidAt=Date.now();return;}if(ac&&(ac.state!=="running"||Date.now()-hidAt>3000))ac.__broken=true;});
 window.addEventListener("pageshow",()=>{if(ac&&ac.state!=="running")ac.__broken=true;});
 /* Vista mecánica: golpe de tecla de máquina de escribir y campana */
 let noiseBuf=null;
