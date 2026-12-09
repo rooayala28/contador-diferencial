@@ -973,6 +973,7 @@ body:not(.v-mech) #v-res .row .btn.wa{background:#25D366!important;border-color:
 .btn.claude:active .monito{animation:monitoHop .35s ease}
 @keyframes monitoHop{40%{transform:translateY(-5px) rotate(-6deg)}}
 body.v-mech .btn.claude{background:linear-gradient(180deg,#E8834A,#B9531F)!important;border-color:#6E2E10!important;box-shadow:0 3px 0 #6E2E10,0 6px 10px -4px rgba(0,0,0,.45)!important}
+.patient label[hidden],.spcard[hidden],.setrow[hidden]{display:none!important}
 </style>
 </head>
 <body class="counting">
@@ -1062,10 +1063,10 @@ body.v-mech .btn.claude{background:linear-gradient(180deg,#E8834A,#B9531F)!impor
     </div>
 
     <div class="patient" id="sec-conteo">
-      <label>Paciente<input id="paciente" autocomplete="off" placeholder="Nombre o ID"></label>
-      <label>Especie
+      <label class="full">Paciente<input id="paciente" autocomplete="off" placeholder="Nombre o ID"></label>
+      <label hidden>Especie
         <select id="especie">
-          <option>Canino</option><option>Felino</option><option>Humano</option>
+          <option>Humano</option>
         </select>
       </label>
       <label class="full">WBC del equipo (×10⁹/L)<input id="wbc" inputmode="decimal" placeholder="Ej. 14.2"></label>
@@ -1101,8 +1102,8 @@ body.v-mech .btn.claude{background:linear-gradient(180deg,#E8834A,#B9531F)!impor
       <h1>Parásitos</h1>
       <button class="btn icon" id="toSet3" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
-    <div class="spcard glass"><span>Especie</span><div class="vctl" id="paraEsp" role="group" aria-label="Especie"><button type="button" data-v="Canino">Canino</button><button type="button" data-v="Felino">Felino</button><button type="button" data-v="Humano">Humano</button></div></div>
-    <p class="note">Incluye bacterias hemotrópicas y rickettsias. Marca la cantidad observada; toca otra vez para quitarla. La lista cambia según la especie.</p>
+    <div class="spcard glass" hidden><span>Especie</span><div class="vctl" id="paraEsp" role="group" aria-label="Especie"><button type="button" data-v="Canino">Canino</button><button type="button" data-v="Felino">Felino</button><button type="button" data-v="Humano">Humano</button></div></div>
+    <p class="note">Incluye bacterias hemotrópicas y rickettsias. Marca la cantidad observada; toca otra vez para quitarla. </p>
     <div class="chips" style="margin:10px 0 4px"><button class="chip" id="pnone" type="button">Sin hemoparásitos observados</button></div>
     <div id="paras"></div>
   </div>
@@ -1131,7 +1132,7 @@ body.v-mech .btn.claude{background:linear-gradient(180deg,#E8834A,#B9531F)!impor
     <h2>Al empezar un conteo nuevo</h2>
     <div class="setrow"><div><strong>Meta</strong></div><div class="vctl" id="setMeta" role="group" aria-label="Meta predeterminada"><button type="button" data-v="100">100</button><button type="button" data-v="200">200</button></div></div>
     <div class="setrow"><div><strong>Valores absolutos</strong><span>Cómo se muestran en Resultado, el reporte y el CSV. El WBC del equipo se sigue anotando en ×10⁹/L.</span></div><div class="vctl" id="setUnits" role="group" aria-label="Unidades de los absolutos"><button type="button" data-v="si">×10⁹/L</button><button type="button" data-v="ul">×10³/µL</button></div></div>
-    <div class="setrow"><div><strong>Especie</strong></div><div class="vctl" id="setEsp" role="group" aria-label="Especie predeterminada"><button type="button" data-v="Canino">Canino</button><button type="button" data-v="Felino">Felino</button><button type="button" data-v="Humano">Humano</button></div></div>
+    <div class="setrow" hidden><div><strong>Especie</strong></div><div class="vctl" id="setEsp" role="group" aria-label="Especie predeterminada"><button type="button" data-v="Canino">Canino</button><button type="button" data-v="Felino">Felino</button><button type="button" data-v="Humano">Humano</button></div></div>
 
     <h2>Vista del conteo</h2>
     <p class="note">Elige cómo se ven las células en la pantalla de conteo. La app recuerda tu elección.</p>
@@ -1230,14 +1231,15 @@ const morphText=st=>morphGroups(st).map(([l,t])=>`${l}: ${t}`).join(". ");
 const KEY="equipo-contador-diferencial-v1";
 
 /* Ajustes guardados */
-const SPECIES=["Canino","Felino","Humano"];
-let AJ={sound:true,silent:false,vib:true,meta:100,especie:"Canino",units:"si",theme:"auto"};
+const SPECIES=["Humano"];
+let AJ={sound:true,silent:false,vib:true,meta:100,especie:"Humano",units:"si",theme:"auto"};
 try{AJ=Object.assign(AJ,JSON.parse(localStorage.getItem("equipo-contador-ajustes")||"{}"));}catch(e){}
 function applyTheme(){
   const r=document.documentElement;
   if(AJ.theme==="light"||AJ.theme==="dark")r.setAttribute("data-theme",AJ.theme);else r.removeAttribute("data-theme");
 }
 applyTheme();
+AJ.especie="Humano";
 function saveAJ(){try{localStorage.setItem("equipo-contador-ajustes",JSON.stringify(AJ));}catch(e){}}
 const absU=()=>AJ.units==="ul"?"×10³/µL":"×10⁹/L";
 function absStr(x,dec=2){if(!Number.isFinite(x))return "—";return AJ.units==="ul"?x.toFixed(1)+" ×10³/µL":x.toFixed(dec)+" ×10⁹/L";}
@@ -1970,7 +1972,7 @@ function buildText(st=S){
   const L=[];
   L.push("DIFERENCIAL LEUCOCITARIO");
   if(st.inicio)L.push(`Fecha: ${new Date(st.inicio).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"})}`);
-  L.push(`Paciente: ${st.paciente||"sin nombre"} (${st.especie})`);
+  L.push(`Paciente: ${st.paciente||"sin nombre"}`);
   L.push(`Células contadas: ${t}`);
   if(Number.isFinite(wbc))L.push(`WBC equipo: ${absStr(wbc)}`);
   if((st.counts.nrbc||0)>0){
