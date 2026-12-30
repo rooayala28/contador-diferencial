@@ -1042,6 +1042,38 @@ body.v-mech .rep{background:var(--surface);border:1px solid var(--line)}
 body:not(.v-mech):not(#x) .table-wrap{border-radius:22px;padding:6px 14px}
 body:not(.v-mech):not(#x) .table-wrap tr:last-child td{border-bottom:0}
 @media (prefers-reduced-transparency:reduce){body:not(.v-mech):not(#x) :is(.tabbar,.mode-ctl,.subtabs,.seg-ctl,.vctl,.grade,.topbar,.spcard,.rcard,.wbcbox,.sheet,.chip,.rep,.table-wrap){background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* ===== v23: vidrio que dobla lo que hay detrás (vidrio.js). Sin .vid queda el cristal de la v22 ===== */
+:root{--vid-aqui:#0A5537}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vid-aqui:#fff}}
+:root[data-theme="dark"]{--vid-aqui:#fff}
+#vidrio{position:fixed;z-index:39;pointer-events:none}
+.vidrio{position:absolute;left:-14px;top:-14px;z-index:-1;pointer-events:none}
+/* la barra y los deslizadores: el vidrio va en su lienzo */
+body:not(.v-mech):not(#x).vid :is(.tabbar,.mode-ctl,.seg-ctl,.subtabs,.vctl,.grade){overflow:visible;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:not(.v-mech):not(#x).vid :is(.tabbar,.mode-ctl,.seg-ctl,.subtabs,.vctl,.grade) .thumb{display:none!important}
+body:not(.v-mech):not(#x).vid :is(.tabbar,.mode-ctl,.seg-ctl,.subtabs,.vctl,.grade) button{transition:none;text-shadow:none!important;color:var(--ink)!important}
+body:not(.v-mech):not(#x).vid :is(.tabbar,.mode-ctl,.seg-ctl,.subtabs,.vctl,.grade) button:is([aria-current="page"],[aria-pressed="true"],[aria-selected="true"]){color:var(--vid-aqui)!important}
+body:not(.v-mech):not(#x).vid :is(.tabbar,.mode-ctl,.seg-ctl,.subtabs,.vctl,.grade).vid-alza button:is(button,[aria-pressed]){color:transparent!important}
+body.vid .mpanel{overflow-x:hidden}
+/* campos, botones, burbujas e interruptores: una imagen que se estira. La orilla va en border-image */
+body:not(.v-mech):not(#x).vid :is(.wbcbox,.chip,.modebar .btn,.rside .btn,.topbar .btn,.sheet .btn,.sh-lab input,.patient input,.patient select):not([aria-pressed="true"]){background:none!important;border:0 solid transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-image:var(--vid-pieza) 40% fill/32px stretch!important;box-shadow:0 0 0 .75px var(--l-edge),0 5px 12px -5px var(--l-drop)!important}
+body:not(.v-mech):not(#x).vid :is(.sh-lab input,.patient input,.patient select){border-radius:999px;padding:11px 18px;-webkit-appearance:none;appearance:none}
+body:not(.v-mech):not(#x).vid .patient select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A90A0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") right 14px center/20px no-repeat!important}
+body:not(.v-mech):not(#x).vid .rside .btn{border-image-width:24px!important}
+body:not(.v-mech):not(#x).vid .btn.armed{background:rgba(214,48,72,.78)!important}
+body:not(.v-mech):not(#x).vid :is(.wbcbox:focus-within,.sh-lab input:focus-visible,.patient input:focus-visible,.patient select:focus-visible){box-shadow:0 0 0 2.5px var(--accent)!important}
+/* los numeritos ya tapan lo de atrás: el desenfoque de la v22 no se veía y se rehacía en cada cuadro */
+body:not(.v-mech):not(#x).vid :is(.cell .badge,.rk-badge){border-image:var(--vid-pieza) 40% fill/32px stretch!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:not(.v-mech):not(#x).vid .switch:not([aria-checked="true"]),body:not(.v-mech):not(#x).vid .switch:not([aria-checked="true"])::after{border:0 solid transparent;border-image:var(--vid-pieza) 40% fill/32px stretch}
+body:not(.v-mech):not(#x).vid .cbub:not(.done){background:var(--vid-burbuja) center/100% 100% no-repeat!important;box-shadow:0 0 0 .75px var(--l-edge),0 12px 24px -12px var(--l-drop)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:not(.v-mech):not(#x).vid .undo-cell svg{background:var(--vid-deshacer) center/100% 100% no-repeat!important;box-shadow:0 0 0 .75px var(--l-edge),0 8px 16px -8px var(--l-drop)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* lo que se marca se llena de verde, parejo y con un brillo fino en la orilla */
+:root{--si:#157A53;--si-letra:#fff;--si-orilla:#56BE90}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--si:#4FC98F;--si-letra:#04200F;--si-orilla:#A4F3CB}}
+:root[data-theme="dark"]{--si:#4FC98F;--si-letra:#04200F;--si-orilla:#A4F3CB}
+body:not(.v-mech):not(#x) :is(.chip[aria-pressed="true"],.switch[aria-checked="true"]){background:var(--si)!important;color:var(--si-letra)!important;border:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--si-orilla) 60%,transparent),inset 0 1.5px 1px -.5px var(--si-orilla),inset 0 -1.5px 1px -.5px var(--si-orilla),0 5px 12px -5px var(--l-drop)!important}
 </style>
 </head>
 <body class="counting">
@@ -1192,6 +1224,8 @@ body:not(.v-mech):not(#x) .table-wrap tr:last-child td{border-bottom:0}
     <h2>Apariencia</h2>
     <div class="setrow"><div><strong>Modo</strong><span>Sistema sigue el modo claro u oscuro del iPhone.</span></div><div class="vctl" id="setTheme" role="group" aria-label="Apariencia"><button type="button" data-v="auto">Sistema</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Oscuro</button></div></div>
 
+    <div class="setrow"><div><strong>Vidrio</strong><span>Barras, campos y botones doblan lo que hay detrás. Apagado: queda el cristal sencillo.</span></div><button class="switch" type="button" role="switch" data-set="glass" aria-label="Vidrio"></button></div>
+
     <h2>Sonido y vibración</h2>
     <div class="setrow"><div><strong>Sonidos</strong><span>Notas al contar y aviso al completar.</span></div><button class="switch" type="button" role="switch" data-set="sound"></button></div>
     <div class="setrow"><div><strong>Sonar en modo silencio</strong><span>Suena aunque el iPhone esté en silencio, pero iOS muestra la isla dinámica. Apagado: respeta el silencio y no aparece.</span></div><button class="switch" type="button" role="switch" data-set="silent"></button></div>
@@ -1230,6 +1264,7 @@ body:not(.v-mech):not(#x) .table-wrap tr:last-child td{border-bottom:0}
   </div>
 </section>
 
+<script src="vidrio.js"></script>
 <script>
 const CELLS=[
   {id:"seg",name:"Neutrófilos",key:"4",c:"--c-seg",g:"#A66BFF"},
@@ -1303,8 +1338,10 @@ const KEY="contador-diferencial-v1";
 
 /* Ajustes guardados */
 const SPECIES=["Canino","Felino","Humano"];
-let AJ={sound:true,silent:false,vib:true,meta:100,especie:"Canino",units:"si",theme:"auto"};
+let AJ={sound:true,silent:false,vib:true,meta:100,especie:"Canino",units:"si",theme:"auto",glass:true};
 try{AJ=Object.assign(AJ,JSON.parse(localStorage.getItem("contador-ajustes")||"{}"));}catch(e){}
+/* Vidrio (vidrio.js). Si el archivo falta o falla, la app sigue igual */
+function vidrio(f){try{if(window[f])window[f]();}catch(e){}}
 function applyTheme(){
   const r=document.documentElement;
   if(AJ.theme==="light"||AJ.theme==="dark")r.setAttribute("data-theme",AJ.theme);else r.removeAttribute("data-theme");
@@ -1752,6 +1789,7 @@ function gradeThumbs(root){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{th.style.transition="";if(target)put(target,1);else th.style.opacity=0;}));
     GPREV[key]=target;
   });
+  vidrio("vidPiezas");
 }
 /* Píldora y deslizamiento en los selectores de opciones (especie, meta, unidades, vista…) */
 function applyGrade(b){
@@ -1908,6 +1946,7 @@ function showView(){
   if(v==="hist")renderHist();
   if(document.body.classList.contains("xmas"))setTimeout(()=>garlands(true),80);
   render();setTimeout(render,0);
+  vidrio("vidSync");
 }
 const fdate=t=>new Date(t).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"});
 function renderHist(){
@@ -2072,7 +2111,7 @@ function applyVista(){
   document.body.classList.toggle("v-mech",VISTA==="mech");
   document.querySelectorAll("#vista button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===VISTA)));
 }
-$("vista").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;VISTA=b.dataset.v;try{localStorage.setItem("contador-vista",VISTA);}catch(_){}applyVista();});
+$("vista").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;VISTA=b.dataset.v;try{localStorage.setItem("contador-vista",VISTA);}catch(_){}applyVista();vidrio("vidSync");});
 applyVista();
 
 /* Mantener presionada una célula (o clic derecho): borrar su conteo o agregar varias de golpe */
@@ -2285,10 +2324,11 @@ document.querySelectorAll(".switch[data-set]").forEach(s=>s.addEventListener("cl
   if(k==="silent")applyAudioSession();
   if(k==="sound"&&AJ.sound)pluck(698.46);
   if(k==="vib"&&AJ.vib)buzz(20);
+  if(k==="glass")vidrio("vidSync");
 }));
 $("setMeta").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.meta=+b.dataset.v;saveAJ();renderAJ();});
 $("setEsp").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.especie=b.dataset.v;saveAJ();renderAJ();});
-$("setTheme").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.theme=b.dataset.v;saveAJ();applyTheme();renderAJ();});
+$("setTheme").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.theme=b.dataset.v;saveAJ();applyTheme();renderAJ();vidrio("vidSync");});
 $("setUnits").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.units=b.dataset.v;saveAJ();renderAJ();render();});
 {const row=$("setUnits").closest(".setrow"),slot=$("unitsRow");slot.replaceWith(row);}
 renderAJ();
@@ -2468,33 +2508,31 @@ showView();render();
 (function(){
   const cv=document.getElementById("waves");if(!cv)return;
   const ctx=cv.getContext("2d"),G=22;let W=0,H=0,dpr=1,last=0,raf=0;
-  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  /* Antes se calculaban casi 500 sombras borrosas por cuadro, siempre. Ahora se hacen 24 una vez y solo se copian */
+  const N=24,A=14;let hoja=null,oscura=null;
+  function sella(dk){
+    const q=Math.round((G-1)*dpr),l=q+2*A,x=(hoja=document.createElement("canvas")).getContext("2d");
+    hoja.width=l*N;hoja.height=l;oscura=dk;
+    const [fondo,sombra,luz,pie]=dk?[["70,135,235",.26],["0,0,0",.55],["150,200,255",.55],["0,0,0",.3]]:[["205,226,252",.9],["30,60,120",.28],["255,255,255",.95],["40,90,170",.2]];
+    for(let i=0;i<N;i++){
+      const v=(i+1)/N,c=([k,a])=>`rgba(${k},${(v*a).toFixed(3)})`,X=i*l+A;
+      x.fillStyle=c(fondo);x.shadowColor=c(sombra);x.shadowBlur=9*v;x.shadowOffsetY=3.5*v;x.fillRect(X,A,q,q);x.shadowColor="transparent";
+      x.fillStyle=c(luz);x.fillRect(X,A,q,dpr);x.fillStyle=c(pie);x.fillRect(X,A+q-dpr,q,dpr);
+    }
+  }
+  function size(){hoja=null;dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   function frame(t){
     raf=requestAnimationFrame(frame);
     if(document.hidden||t-last<33)return;last=t;
     if(getComputedStyle(cv).display==="none")return;
     const rt=document.documentElement.getAttribute("data-theme"),dk=rt==="dark"||(rt!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    const s=t/1000,cols=Math.ceil(W/G)+1,rows=Math.ceil(H/G)+1;
+    if(!hoja||oscura!==dk)sella(dk);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const s=t/1000,cols=Math.ceil(W/G)+1,rows=Math.ceil(H/G)+1,l=hoja.height;
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
       // ola larga que cruza en diagonal, lenta, con una segunda que la modula
-      const a=Math.sin(c*.24+r*.15-s*1.15),b=.75+.25*Math.sin(c*.11-r*.19+s*.6);
-      const v=Math.pow((a+1)/2,3)*b;
-      if(v<.02)continue;
-      const lift=v*4,x=c*G,y=r*G-lift;
-      if(dk){
-        ctx.fillStyle=`rgba(70,135,235,${(v*.26).toFixed(3)})`;
-        ctx.shadowColor=`rgba(0,0,0,${(v*.55).toFixed(3)})`;ctx.shadowBlur=9*v;ctx.shadowOffsetY=3.5*v;
-        ctx.fillRect(x+1,y+1,G-1,G-1);ctx.shadowColor="transparent";
-        ctx.fillStyle=`rgba(150,200,255,${(v*.55).toFixed(3)})`;ctx.fillRect(x+1,y+1,G-1,1);
-        ctx.fillStyle=`rgba(0,0,0,${(v*.3).toFixed(3)})`;ctx.fillRect(x+1,y+G-1,G-1,1);
-      }else{
-        ctx.fillStyle=`rgba(205,226,252,${(v*.9).toFixed(3)})`;
-        ctx.shadowColor=`rgba(30,60,120,${(v*.28).toFixed(3)})`;ctx.shadowBlur=9*v;ctx.shadowOffsetY=3.5*v;
-        ctx.fillRect(x+1,y+1,G-1,G-1);ctx.shadowColor="transparent";
-        ctx.fillStyle=`rgba(255,255,255,${(v*.95).toFixed(3)})`;ctx.fillRect(x+1,y+1,G-1,1);
-        ctx.fillStyle=`rgba(40,90,170,${(v*.2).toFixed(3)})`;ctx.fillRect(x+1,y+G-1,G-1,1);
-      }
+      const a=Math.sin(c*.24+r*.15-s*1.15),b=.75+.25*Math.sin(c*.11-r*.19+s*.6),v=Math.pow((a+1)/2,3)*b,i=Math.round(v*N)-1;
+      if(i>=0)ctx.drawImage(hoja,i*l,0,l,l,(c*G+1)*dpr-A,(r*G-v*4+1)*dpr-A,l,l);
     }
   }
   size();addEventListener("resize",size);raf=requestAnimationFrame(frame);
