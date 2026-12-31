@@ -67,7 +67,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .bar i{display:block;height:100%;width:0;background:var(--azure);transition:width .15s}
 .bar.done i{background:var(--ok)}
 .status{font-size:14px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status.done{color:var(--ok);font-weight:700}
+.status.done{color:var(--listo);font-weight:700}
 .seg-ctl{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
 .seg-ctl button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:7px 12px;cursor:pointer}
 .seg-ctl button[aria-pressed="true"]{background:var(--azure);color:var(--surface)}
@@ -131,7 +131,7 @@ tr.total td{font-weight:700;border-bottom:0}
 .chip[aria-pressed="true"]{border-color:var(--azure);background:color-mix(in srgb,var(--azure) 14%,var(--surface));font-weight:700}
 textarea{min-height:84px;resize:vertical;margin-top:10px}
 #out{min-height:220px;font-size:15px}
-.copy-msg{font-size:14px;color:var(--ok);min-height:1.4em;margin-top:6px}
+.copy-msg{font-size:14px;color:var(--listo);min-height:1.4em;margin-top:6px}
 .row{display:flex;gap:10px;margin-top:10px}
 .row .btn{flex:1}
 .pz{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -824,54 +824,19 @@ body.v-mech .tabbar button.ready::after{display:none}
 :root[data-theme="dark"] body.v-mech .wbcbox span,:root[data-theme="dark"] body.v-mech .setrow span,:root[data-theme="dark"] body.v-mech .note,:root[data-theme="dark"] body.v-mech th{color:#B9A88A!important}
 :root[data-theme="dark"] body.v-mech .pz,:root[data-theme="dark"] body.v-mech .setrow,:root[data-theme="dark"] body.v-mech th,:root[data-theme="dark"] body.v-mech td{border-color:#4A3C2D!important}
 :root[data-theme="dark"] body.v-mech .cbub{box-shadow:0 0 0 4px #4E3F2E,0 0 0 5px #2A2017,0 10px 20px -8px rgba(0,0,0,.8)!important}
-/* ===== Navidad (borrador) ===== */
-#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.9);opacity:.85;
-  animation-name:snowFall,snowSway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
-@keyframes snowFall{to{top:105vh}}
-@keyframes snowSway{from{transform:translateX(calc(var(--sw) * -1))}to{transform:translateX(var(--sw))}}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #snow i{background:#E8F1FB;box-shadow:0 0 0 1px rgba(150,175,205,.55),0 0 6px rgba(150,175,205,.6)}}
-:root[data-theme="light"] #snow i{background:#E8F1FB;box-shadow:0 0 0 1px rgba(150,175,205,.55),0 0 6px rgba(150,175,205,.6)}
-@media (prefers-reduced-motion:reduce){#snow{display:none}}
-body.xmas{--cellglow:#E8B93F;--ringc:#C8323C;--ringt:rgba(31,140,80,.28);--lzc:#F2C14E}
-body.xmas .rfill{stroke:#C8323C;filter:drop-shadow(0 0 3px rgba(200,50,60,.55))}
-body.xmas .cbub::before{content:"";position:absolute;width:74px;height:61px;left:-14px;top:-20px;z-index:3;transform:rotate(-24deg);pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2066%22%3E%3Cdefs%3E%3CradialGradient%20id=%22r%22%20cx=%2238%25%22%20cy=%2230%25%22%20r=%2280%25%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23FF6B6B%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23D3232F%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%237A0C16%22/%3E%3C/radialGradient%3E%3CradialGradient%20id=%22f%22%20cx=%2240%25%22%20cy=%2225%25%22%20r=%2285%25%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23FFFFFF%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%23F1F4F9%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C9D3E1%22/%3E%3C/radialGradient%3E%3CradialGradient%20id=%22p%22%20cx=%2235%25%22%20cy=%2230%25%22%20r=%2270%25%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23FFFFFF%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23EEF2F8%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23B7C3D4%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id=%22s%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23000%22%20stop-opacity=%22.0%22/%3E%3Cstop%20offset=%22.7%22%20stop-color=%22%23000%22%20stop-opacity=%22.22%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23000%22%20stop-opacity=%22.35%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22d%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22160%25%22%3E%3CfeDropShadow%20dx=%220%22%20dy=%222.5%22%20stdDeviation=%222%22%20flood-color=%22%233A0A10%22%20flood-opacity=%22.45%22/%3E%3C/filter%3E%3C/defs%3E%3Cg%20filter=%22url%28%23d%29%22%3E%3Cpath%20d=%22M8%2050%20C10%2028%2024%2010%2044%209%20C56%208%2064%2015%2066%2026%20C62%2021%2055%2020%2051%2024%20C46%2030%2047%2040%2050%2048%20Z%22%20fill=%22url%28%23r%29%22/%3E%3Cpath%20d=%22M44%209%20C56%208%2064%2015%2066%2026%20C62%2021%2055%2020%2051%2024%20C46%2030%2047%2040%2050%2048%20L40%2049%20C38%2034%2042%2018%2044%209Z%22%20fill=%22url%28%23s%29%22/%3E%3Cpath%20d=%22M16%2034%20C22%2022%2032%2015%2042%2013%22%20fill=%22none%22%20stroke=%22%23FFFFFF%22%20stroke-opacity=%22.35%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%223%22%20y=%2244%22%20width=%2254%22%20height=%2215%22%20rx=%227.5%22%20fill=%22url%28%23f%29%22/%3E%3Cg%20fill=%22%23FFFFFF%22%20opacity=%22.9%22%3E%3Ccircle%20cx=%229%22%20cy=%2247%22%20r=%223%22/%3E%3Ccircle%20cx=%2217%22%20cy=%2246%22%20r=%223.4%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2246.5%22%20r=%223%22/%3E%3Ccircle%20cx=%2235%22%20cy=%2246%22%20r=%223.4%22/%3E%3Ccircle%20cx=%2244%22%20cy=%2246.5%22%20r=%223%22/%3E%3Ccircle%20cx=%2252%22%20cy=%2247%22%20r=%222.8%22/%3E%3C/g%3E%3Crect%20x=%223%22%20y=%2244%22%20width=%2254%22%20height=%2215%22%20rx=%227.5%22%20fill=%22none%22%20stroke=%22%23B8C4D6%22%20stroke-opacity=%22.6%22/%3E%3Ccircle%20cx=%2267%22%20cy=%2229%22%20r=%229%22%20fill=%22url%28%23p%29%22/%3E%3Ccircle%20cx=%2264%22%20cy=%2226%22%20r=%223%22%20fill=%22%23FFFFFF%22%20opacity=%22.9%22/%3E%3C/g%3E%3C/svg%3E")}
-:root body.xmas:not(.v-mech) #v-count .head .big{color:#C8323C!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.xmas:not(.v-mech) #v-count .head .big{color:#fff!important;text-shadow:0 0 10px rgba(242,193,78,.8)}}
-:root[data-theme="dark"] body.xmas:not(.v-mech) #v-count .head .big{color:#fff!important;text-shadow:0 0 10px rgba(242,193,78,.8)}
-body.xmas .cbub.done{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px rgba(242,193,78,.8),0 0 30px 8px rgba(242,193,78,.6),0 0 60px 14px rgba(200,50,60,.25)!important}
-@keyframes xmasBlink{50%{filter:drop-shadow(0 0 6px rgba(255,220,120,1)) brightness(1.35)}}
-body.xmas .lz.h::after,body.xmas .lz.v::after{background:#F2C14E;box-shadow:0 0 6px 2px #F2C14E,0 0 16px 5px rgba(200,50,60,.4)}
-
-/* Navidad: guirnaldas colgantes, Santa, detalles en menús */
-.garland{position:absolute;left:0;top:-13px;z-index:5;pointer-events:none;overflow:visible}
-.topbar .garland{top:-11px}
-.garland .halo{opacity:.55;filter:blur(4px);animation:bulbGlow 2s ease-in-out infinite alternate}
-.garland .bulb{animation:bulbBody 2s ease-in-out infinite alternate}
-@keyframes bulbGlow{0%{opacity:.18;transform:scale(.8)}100%{opacity:.75;transform:scale(1.15)}}
-@keyframes bulbBody{0%{filter:brightness(.75) saturate(.8)}100%{filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 3px currentColor)}}
-.garland .halo{transform-box:fill-box;transform-origin:center}
-#santa{position:fixed;left:0;top:14vh;z-index:-1;pointer-events:none;opacity:0;color:rgb(40,52,72)}
-#santa .sg{opacity:.3}#santa .rnose{opacity:.85;filter:drop-shadow(0 0 3px #ff3b3b)}
-#santa .lgA,#santa .lgB{animation:gallop .44s steps(1) infinite;animation-delay:var(--ld,0s)}#santa .lgB{animation-name:gallopB}
-@keyframes gallop{0%{opacity:1}50%{opacity:0}}@keyframes gallopB{0%{opacity:0}50%{opacity:1}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #santa{color:#fff} :root:not([data-theme="light"]) #santa .sg{opacity:.4}}
-:root[data-theme="dark"] #santa{color:#fff}
-:root[data-theme="dark"] #santa .sg{opacity:.4}
-#santa.fly{animation:santaFly 17s linear forwards}
-@keyframes santaFly{0%{transform:translate(105vw,0);opacity:0}8%{opacity:1}50%{transform:translate(40vw,-16px)}92%{opacity:1}100%{transform:translate(-280px,8px);opacity:0}}
-#santa .trail circle{animation:trailTw .9s ease-in-out infinite alternate}
-@keyframes trailTw{from{opacity:.2}to{opacity:1}}
-body.xmas .mode-ctl{position:relative}
-body.xmas .mode-ctl::after,body.xmas .subtabs::after,body.xmas .topbar::after{content:"";position:absolute;left:10px;right:10px;top:-5px;height:9px;z-index:4;pointer-events:none;
-  background:radial-gradient(10px 6px at 10% 100%,#fff 98%,transparent) ,radial-gradient(14px 7px at 30% 100%,#fff 98%,transparent),radial-gradient(12px 6px at 55% 100%,#fff 98%,transparent),radial-gradient(16px 7px at 80% 100%,#fff 98%,transparent),linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat;
-  filter:drop-shadow(0 1px 1px rgba(120,140,170,.45));border-radius:6px;opacity:.95}
-body.xmas .topbar h1::after{content:"";display:inline-block;width:26px;height:22px;margin-left:8px;vertical-align:-3px;
-  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M12 12 C6 4 1 6 0 9 C3 9 3 12 1 14 C5 15 9 14 12 12Z' fill='%232E8B57'/%3E%3Cpath d='M14 12 C20 4 25 6 26 9 C23 9 23 12 25 14 C21 15 17 14 14 12Z' fill='%23267A4A'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23D32F2F'/%3E%3Ccircle cx='15.5' cy='15' r='3' fill='%23E53935'/%3E%3Ccircle cx='13' cy='10.5' r='3' fill='%23C62828'/%3E%3Ccircle cx='12' cy='9.6' r='1' fill='%23fff' opacity='.7'/%3E%3C/svg%3E")}
-body.xmas h2::before,body.xmas .mgroup::before{content:"✦";color:#E3B23C;margin-right:6px;text-shadow:0 0 6px rgba(227,178,60,.8)}
-body.xmas thead th{border-bottom:3px solid transparent;border-image:repeating-linear-gradient(45deg,#D32F2F 0 6px,#fff 6px 12px) 3}
-body.xmas .spcard{box-shadow:inset 0 0 0 1px rgba(46,139,87,.35),0 10px 24px -14px var(--glass-shadow)!important}
-body.xmas .tabbar{overflow:visible}
+/* ===== Año Nuevo (ano-nuevo.js) ===== */
+body.nye{--cellglow:#E8B93F}
+body.nye:not(.v-mech) .cell .name{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 6px var(--bg)}
+.parra,.botella{position:absolute;pointer-events:none;-webkit-user-select:none;user-select:none;max-width:none}
+.parra{left:0;top:-13px;z-index:5}
+.botella{left:50%;bottom:calc(100% - 3px);transform:translateX(-50%);z-index:4}
+.topbar h1{position:relative}
+.topbar h1 .botella{position:static;transform:none;margin:-14px 0 -12px 12px;vertical-align:middle;display:inline-block}
+body.nye :is(.mode-ctl,.topbar,.tabbar){overflow:visible}
+.fx-ano{background:rgba(7,9,20,.9);animation:anochece .3s ease-out}
+.fx-ano.se-va{opacity:0;transition:opacity .45s}
+@keyframes anochece{from{opacity:0}}
+#setSeason button{white-space:nowrap}
 /* Brillo único por célula al tocar */
 .cell .ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle,color-mix(in srgb,var(--g) 75%,transparent) 0%,color-mix(in srgb,var(--g) 32%,transparent) 38%,transparent 68%)}
@@ -943,11 +908,11 @@ body.xmas .tabbar{overflow:visible}
 /* v16: Liquid Glass casi transparente en barras + píldora hundida (inset) */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar,:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl,:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs,:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl,:root:not([data-theme="dark"]) body:not(.v-mech) .vctl,:root:not([data-theme="dark"]) body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.34),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%,rgba(255,255,255,.16)),rgba(255,255,255,.015)!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 2px 1px -1px #fff,inset 0 -3px 5px -2px rgba(255,255,255,.9),inset 2px 0 3px -2px rgba(255,255,255,.8),inset -2px 0 3px -2px rgba(255,255,255,.6),inset 0 0 16px rgba(255,255,255,.22),inset 0 -12px 18px -12px rgba(30,50,80,.2),0 16px 26px -12px rgba(20,30,50,.34),0 2px 5px -2px rgba(20,30,50,.22)!important;}
 :root:not([data-theme="dark"]) body:not(.v-mech) .thumb,:root:not([data-theme="dark"]) body:not(.v-mech) .gthumb,:root:not([data-theme="dark"]) body:not(.v-mech) .head .seg-ctl .thumb,:root:not([data-theme="dark"]) body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(20,30,50,.17),rgba(20,30,50,.07) 55%,rgba(20,30,50,.03))!important;box-shadow:inset 0 3px 6px -1px rgba(20,30,50,.40),inset 0 1px 2px rgba(20,30,50,.32),inset 2px 0 4px -2px rgba(20,30,50,.18),inset -2px 0 4px -2px rgba(20,30,50,.12),inset 0 -1.5px 1px -.5px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
-:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button[aria-current="page"],:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button[aria-selected="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button.scrub{color:#0E6B47!important;text-shadow:none!important;}
+:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button[aria-current="page"],:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button[aria-selected="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root:not([data-theme="dark"]) body:not(.v-mech) .tabbar button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .mode-ctl button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .subtabs button.scrub,:root:not([data-theme="dark"]) body:not(.v-mech) .seg-ctl button.scrub{color:#1E222C!important;text-shadow:none!important;}
 }
 :root[data-theme="light"] body:not(.v-mech) .tabbar,:root[data-theme="light"] body:not(.v-mech) .mode-ctl,:root[data-theme="light"] body:not(.v-mech) .subtabs,:root[data-theme="light"] body:not(.v-mech) .seg-ctl,:root[data-theme="light"] body:not(.v-mech) .vctl,:root[data-theme="light"] body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.34),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%,rgba(255,255,255,.16)),rgba(255,255,255,.015)!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 2px 1px -1px #fff,inset 0 -3px 5px -2px rgba(255,255,255,.9),inset 2px 0 3px -2px rgba(255,255,255,.8),inset -2px 0 3px -2px rgba(255,255,255,.6),inset 0 0 16px rgba(255,255,255,.22),inset 0 -12px 18px -12px rgba(30,50,80,.2),0 16px 26px -12px rgba(20,30,50,.34),0 2px 5px -2px rgba(20,30,50,.22)!important;}
 :root[data-theme="light"] body:not(.v-mech) .thumb,:root[data-theme="light"] body:not(.v-mech) .gthumb,:root[data-theme="light"] body:not(.v-mech) .head .seg-ctl .thumb,:root[data-theme="light"] body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(20,30,50,.17),rgba(20,30,50,.07) 55%,rgba(20,30,50,.03))!important;box-shadow:inset 0 3px 6px -1px rgba(20,30,50,.40),inset 0 1px 2px rgba(20,30,50,.32),inset 2px 0 4px -2px rgba(20,30,50,.18),inset -2px 0 4px -2px rgba(20,30,50,.12),inset 0 -1.5px 1px -.5px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
-:root[data-theme="light"] body:not(.v-mech) .tabbar button[aria-current="page"],:root[data-theme="light"] body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .subtabs button[aria-selected="true"],:root[data-theme="light"] body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .tabbar button.scrub,:root[data-theme="light"] body:not(.v-mech) .mode-ctl button.scrub,:root[data-theme="light"] body:not(.v-mech) .subtabs button.scrub,:root[data-theme="light"] body:not(.v-mech) .seg-ctl button.scrub{color:#0E6B47!important;text-shadow:none!important;}
+:root[data-theme="light"] body:not(.v-mech) .tabbar button[aria-current="page"],:root[data-theme="light"] body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .subtabs button[aria-selected="true"],:root[data-theme="light"] body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root[data-theme="light"] body:not(.v-mech) .tabbar button.scrub,:root[data-theme="light"] body:not(.v-mech) .mode-ctl button.scrub,:root[data-theme="light"] body:not(.v-mech) .subtabs button.scrub,:root[data-theme="light"] body:not(.v-mech) .seg-ctl button.scrub{color:#1E222C!important;text-shadow:none!important;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.v-mech) .tabbar,:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl,:root:not([data-theme="light"]) body:not(.v-mech) .subtabs,:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl,:root:not([data-theme="light"]) body:not(.v-mech) .vctl,:root:not([data-theme="light"]) body:not(.v-mech) .grade{-webkit-backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;backdrop-filter:blur(3px) saturate(260%) brightness(1.14) contrast(1.04)!important;background:radial-gradient(130% 150% at 16% -8%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 56%),radial-gradient(90% 130% at 88% 115%,rgba(255,255,255,.16),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 50%,rgba(255,255,255,.08)),rgba(255,255,255,.01)!important;border-color:rgba(255,255,255,.34)!important;box-shadow:inset 0 2px 1px -1px rgba(255,255,255,.8),inset 0 -3px 5px -2px rgba(255,255,255,.4),inset 2px 0 3px -2px rgba(255,255,255,.4),inset -2px 0 3px -2px rgba(255,255,255,.25),inset 0 0 16px rgba(255,255,255,.07),inset 0 -12px 18px -12px rgba(0,0,0,.45),0 16px 28px -12px rgba(0,0,0,.75),0 2px 5px -2px rgba(0,0,0,.5)!important;}
 :root:not([data-theme="light"]) body:not(.v-mech) .thumb,:root:not([data-theme="light"]) body:not(.v-mech) .gthumb,:root:not([data-theme="light"]) body:not(.v-mech) .head .seg-ctl .thumb,:root:not([data-theme="light"]) body:not(.v-mech) .dragging .thumb{background:linear-gradient(180deg,rgba(0,0,0,.50),rgba(0,0,0,.28) 60%,rgba(0,0,0,.18))!important;box-shadow:inset 0 3px 6px -1px rgba(0,0,0,.85),inset 0 1px 2px rgba(0,0,0,.75),inset 2px 0 4px -2px rgba(0,0,0,.5),inset -2px 0 4px -2px rgba(0,0,0,.4),inset 0 -1.5px 1px -.5px rgba(255,255,255,.38),0 1px 0 rgba(255,255,255,.2)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
 :root:not([data-theme="light"]) body:not(.v-mech) .tabbar button[aria-current="page"],:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .subtabs button[aria-selected="true"],:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .vctl.hasthumb button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .grade.hasthumb button[aria-pressed="true"],:root:not([data-theme="light"]) body:not(.v-mech) .tabbar button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .mode-ctl button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .subtabs button.scrub,:root:not([data-theme="light"]) body:not(.v-mech) .seg-ctl button.scrub{color:#fff!important;text-shadow:0 0 8px rgba(255,255,255,.35)!important;}
@@ -1043,9 +1008,9 @@ body:not(.v-mech):not(#x) .table-wrap{border-radius:22px;padding:6px 14px}
 body:not(.v-mech):not(#x) .table-wrap tr:last-child td{border-bottom:0}
 @media (prefers-reduced-transparency:reduce){body:not(.v-mech):not(#x) :is(.tabbar,.mode-ctl,.subtabs,.seg-ctl,.vctl,.grade,.topbar,.spcard,.rcard,.wbcbox,.sheet,.chip,.rep,.table-wrap){background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* ===== v23: vidrio que dobla lo que hay detrás (vidrio.js). Sin .vid queda el cristal de la v22 ===== */
-:root{--vid-aqui:#0A5537}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vid-aqui:#fff}}
-:root[data-theme="dark"]{--vid-aqui:#fff}
+:root{--vid-aqui:#1E222C;--listo:#1E222C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vid-aqui:#fff;--listo:var(--ok)}}
+:root[data-theme="dark"]{--vid-aqui:#fff;--listo:var(--ok)}
 #vidrio{position:fixed;z-index:39;pointer-events:none}
 .vidrio{position:absolute;left:-14px;top:-14px;z-index:-1;pointer-events:none}
 /* la barra y los deslizadores: el vidrio va en su lienzo */
@@ -1219,7 +1184,7 @@ body:not(.v-mech):not(#x) :is(.chip[aria-pressed="true"],.switch[aria-checked="t
       <button class="btn primary" id="setBack" type="button">Listo</button>
     </div>
     <h2>Temporada</h2>
-    <div class="setrow"><div><strong>Tema de temporada</strong><span>Decoración especial sobre la vista elegida.</span></div><div class="vctl" id="setSeason" role="group" aria-label="Tema de temporada"><button type="button" data-v="none">Ninguno</button><button type="button" data-v="xmas">Navidad</button></div></div>
+    <div class="setrow"><div><strong>Tema de temporada</strong><span>Decoración especial sobre la vista elegida.</span></div><div class="vctl" id="setSeason" role="group" aria-label="Tema de temporada"><button type="button" data-v="none">Ninguno</button><button type="button" data-v="nye">Año Nuevo</button></div></div>
 
     <h2>Apariencia</h2>
     <div class="setrow"><div><strong>Modo</strong><span>Sistema sigue el modo claro u oscuro del iPhone.</span></div><div class="vctl" id="setTheme" role="group" aria-label="Apariencia"><button type="button" data-v="auto">Sistema</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Oscuro</button></div></div>
@@ -1265,6 +1230,7 @@ body:not(.v-mech):not(#x) :is(.chip[aria-pressed="true"],.switch[aria-checked="t
 </section>
 
 <script src="vidrio.js"></script>
+<script src="ano-nuevo.js"></script>
 <script>
 const CELLS=[
   {id:"seg",name:"Neutrófilos",key:"4",c:"--c-seg",g:"#A66BFF"},
@@ -1340,6 +1306,9 @@ const KEY="contador-diferencial-v1";
 const SPECIES=["Canino","Felino","Humano"];
 let AJ={sound:true,silent:false,vib:true,meta:100,especie:"Canino",units:"si",theme:"auto",glass:true};
 try{AJ=Object.assign(AJ,JSON.parse(localStorage.getItem("contador-ajustes")||"{}"));}catch(e){}
+/* Tema de Año Nuevo (ano-nuevo.js). Contesta true si se encargó; si está apagado o falla, sigue lo de siempre */
+function fiesta(f,...a){try{return document.body.classList.contains("nye")&&anoNuevo[f](...a);}catch(e){return false;}}
+function oscuro(){const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;}
 /* Vidrio (vidrio.js). Si el archivo falta o falla, la app sigue igual */
 function vidrio(f){try{if(window[f])window[f]();}catch(e){}}
 function applyTheme(){
@@ -1461,19 +1430,7 @@ function bell(){
   }catch(e){}
 }
 function tone(id){if(typeof VISTA!=="undefined"&&VISTA==="mech")clack(1+((NOTE[id]||700)-700)/4000);else pluck(NOTE[id]);}
-function jingle(){
-  if(!AJ.sound)return;
-  try{
-    const a=audio(),t0=a.currentTime+.04;
-    for(let i=0;i<22;i++){
-      const t=t0+Math.random()*1.3,f=2300+Math.random()*1900;
-      [[1,.09],[2.76,.04],[5.4,.02]].forEach(([m,v])=>{const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f*m;
-        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.22+Math.random()*.12);
-        o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4);});
-    }
-  }catch(e){}
-}
-function fin(){if(document.body.classList.contains("xmas"))jingle();else if(typeof VISTA!=="undefined"&&VISTA==="mech")bell();else chord();}
+function fin(){if(fiesta("campana"))return;if(typeof VISTA!=="undefined"&&VISTA==="mech")bell();else chord();}
 function chord(){pluck(523.25,0,.55);pluck(659.25,.09,.55);pluck(783.99,.18,.55);pluck(1046.5,.27,.9,.18);}
 /* iPhone: Safari no permite vibrar desde la web; este interruptor oculto produce un toque háptico del sistema en iOS 18 o posterior */
 let hapLabel=null;
@@ -1625,16 +1582,17 @@ const SPRITES=[];
   });
 })();
 function celebrate(list){
-  if(document.body.classList.contains("xmas")&&typeof XMAS_SPRITES!=="undefined"&&XMAS_SPRITES.length)list=XMAS_SPRITES;
   const SP=(list&&list.length)?list:SPRITES;
   const big=$("big");big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop");
+  const box=((typeof MODE!=="undefined"&&MODE==="retis")?$("rtTap"):$("cells")).getBoundingClientRect();
+  if(fiesta("final",box))return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   if(!SP.length)return;
   const dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
   const cv=document.createElement("canvas");cv.className="fx";cv.width=W*dpr;cv.height=H*dpr;
   document.body.appendChild(cv);
   const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
-  const box=((typeof MODE!=="undefined"&&MODE==="retis")?$("rtTap"):$("cells")).getBoundingClientRect(),ox=box.left+box.width/2,oy=box.top+box.height*.45;
+  const ox=box.left+box.width/2,oy=box.top+box.height*.45;
   const P=[],N=42;
   for(let i=0;i<N;i++){
     const up=i<N*.75;
@@ -1853,6 +1811,7 @@ function render(){
   $("bar").classList.toggle("done",done);
   $("bar").firstElementChild.style.width=Math.min(100,t/S.meta*100)+"%";
   {const rf=$("ringFill"),C=2*Math.PI*44;rf.style.strokeDasharray=C;rf.style.strokeDashoffset=C*(1-Math.min(1,t/S.meta));$("cbub").classList.toggle("done",done);}
+  fiesta("mesa");
   const st=$("status");st.classList.toggle("done",done);
   st.textContent=done?"Listo":(!String(S.wbc||"").trim()&&t===0?"Anota el WBC para empezar":`Faltan ${S.meta-t}`);
   const w1=$("wbc"),w2=$("wbc2");
@@ -1944,7 +1903,6 @@ function showView(){
   document.querySelectorAll("#tabbar button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   if(v!=="count")window.scrollTo(0,0);
   if(v==="hist")renderHist();
-  if(document.body.classList.contains("xmas"))setTimeout(()=>garlands(true),80);
   render();setTimeout(render,0);
   vidrio("vidSync");
 }
@@ -2425,74 +2383,12 @@ document.addEventListener("pointerdown",e=>{
 },{passive:true});
 document.addEventListener("animationend",e=>{if(e.animationName==="tapPop")e.target.classList.remove("tap");});
 
-/* Tema de temporada: Navidad */
-window.addEventListener("resize",()=>{if(document.body.classList.contains("xmas"))garlands(true);});
-/* Sprites navideños: cascabeles y bolas de nieve */
-const XMAS_SPRITES=[];
-(function(){
-  const bellS=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><defs><radialGradient id="g" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#E9B940"/><stop offset="1" stop-color="#8F600F"/></radialGradient><radialGradient id="rb" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#9A1420"/></radialGradient></defs><circle cx="50" cy="56" r="30" fill="url(#g)"/><path d="M50 62 L50 84" stroke="#5A3D08" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="62" r="5.5" fill="#5A3D08"/><path d="M22 52 C30 46 70 46 78 52" stroke="#B88A20" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="40" cy="44" rx="9" ry="6" fill="#fff" opacity=".55"/><path d="M50 26 C38 12 26 22 40 28 Z M50 26 C62 12 74 22 60 28 Z" fill="url(#rb)"/><circle cx="50" cy="26" r="5" fill="#C21E2C"/></svg>`;
-  const snowS=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><defs><radialGradient id="s" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E4EDF7"/><stop offset="1" stop-color="#9FB5CF"/></radialGradient></defs><circle cx="50" cy="50" r="34" fill="url(#s)"/><g fill="#fff" opacity=".7"><circle cx="38" cy="38" r="7"/><circle cx="58" cy="62" r="3"/><circle cx="64" cy="44" r="2.4"/><circle cx="42" cy="64" r="2"/></g></svg>`;
-  [bellS,bellS,snowS].forEach(svg=>{const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
-    (img.decode?img.decode():Promise.resolve()).then(()=>{const px=Math.round(80*Math.min(window.devicePixelRatio||1,3));const c=document.createElement("canvas");c.width=c.height=px;c.getContext("2d").drawImage(img,0,0,px,px);XMAS_SPRITES.push(c);}).catch(()=>{});});
-})();
-/* Guirnalda de foquitos colgantes que brillan como luces reales */
-function makeGarland(el){
-  if(el.querySelector(":scope > .garland"))return;
-  const w=Math.max(120,el.offsetWidth),H=30,cols=["#FF3B3B","#2ECC71","#FFC93C","#3BA0FF","#FF7AD9"];
-  const span=Math.max(90,w/3),sag=8;let d=`M0 4`;const pts=[];
-  for(let x=0;x<w;x+=span){const x2=Math.min(w,x+span);d+=` Q${(x+x2)/2} ${4+sag*2} ${x2} 4`;}
-  const yAt=x=>{const k=(x%span)/span;return 4+sag*2*2*k*(1-k);};
-  let bulbs="";let i=0;
-  for(let x=14;x<w-6;x+=26){const y=yAt(x),c=cols[i%cols.length],rot=((i%2)?8:-8),dl=(Math.random()*2.4).toFixed(2),du=(1.6+Math.random()*1.6).toFixed(2);
-    bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><circle class="halo" cx="0" cy="9" r="9" fill="${c}" style="animation-delay:${dl}s;animation-duration:${du}s"/><rect x="-2.2" y="0" width="4.4" height="3.6" rx="1" fill="#5D646E"/><path class="bulb" d="M0 3 C3.4 3 4.4 7 4 10 C3.6 13 1.8 15 0 15 C-1.8 15 -3.6 13 -4 10 C-4.4 7 -3.4 3 0 3Z" fill="${c}" style="animation-delay:${dl}s;animation-duration:${du}s"/><ellipse cx="-1.3" cy="7.5" rx="1" ry="2.2" fill="#fff" opacity=".7"/></g>`;i++;}
-  const g=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  g.setAttribute("class","garland");g.setAttribute("viewBox",`0 0 ${w} ${H}`);g.setAttribute("width",w);g.setAttribute("height",H);g.setAttribute("aria-hidden","true");
-  g.innerHTML=`<path d="${d}" fill="none" stroke="#2F3A2B" stroke-width="1.4"/>${bulbs}`;
-  el.appendChild(g);
-}
-function garlands(on){
-  document.querySelectorAll(".garland").forEach(x=>x.remove());
-  if(!on)return;
-  [$("tabbar"),...document.querySelectorAll(".topbar")].forEach(el=>{if(el.offsetWidth)makeGarland(el);});
-}
-let santaT=null;
-function santa(on){
-  let s=document.getElementById("santa");clearInterval(santaT);
-  if(!on){if(s)s.remove();return;}
-  if(!s){
-    s=document.createElement("div");s.id="santa";s.setAttribute("aria-hidden","true");
-    s.innerHTML=`<svg viewBox="-8 -12 300 72" width="300" height="72"><defs><symbol id="rdeer" overflow="visible"><path d="M1 12.5 C2 10 5 7.5 9 7 C11 6.8 12.6 7.6 13 9 C14.5 12.5 17.5 15 22 15.5 C30 15 38 14 44 14.5 C48 15 49.5 18 48.5 21 C47.5 24.5 43 26 38 26 C31 27 23 27 18.5 26 C15 25 13.5 22 12.5 19 C11.8 16.5 10.5 14.5 8.5 14 C6 13.8 3.5 14.2 1.8 14 Z"/>
-<path d="M11.5 7.8 l4.5 -2.2 l-1.4 3.6 z"/>
-<path d="M47.5 15.5 c2 -2.5 4.5 -3 5.5 -2 c-1 1.6 -3 2.6 -5 3 z"/>
-<path d="M10.5 7.2 C9.8 2 12.5 -2.5 17 -4.5 M11.6 2.6 l-4.2 -2.4 M13.6 -1.2 l0.6 -4.2 M15.6 -3.4 l3 -1.6 M12.6 7 C14.4 3 17.6 1 21.4 0.4 M17.2 1.4 l0.6 -3.6 M19.6 0.6 l2.4 -2" fill="none" stroke-width="1.2"/><g class="lgA"><path d="M15.5 20.5 C20 20.5 23 23 22.4 25.6 L13.6 30 L12.2 28.6 L17 25.8 C15 25 14.6 22.6 15.5 20.5 Z"/><path d="M38.5 18.5 C44 17.5 48.5 21 48.2 24.4 L52.8 27 L51.8 28.8 L45 27.2 C40.5 27 37.8 23.5 38.5 18.5 Z"/><path d="M12.9 29.3 L15.2 34.4 M21 26.6 L16.2 31.4 L19.6 35.6 M52.3 27.9 L58 25.6 M44 25.8 L50.4 29.6 L56 29.2" fill="none" stroke-width="1.35"/><path d="M15.2 34.4 l0.9 1.4 M19.6 35.6 l0.9 1.3 M58 25.6 l1.6 -0.4 M56 29.2 l1.6 0.1" fill="none" stroke-width="2.2"/></g><g class="lgB"><path d="M15.5 20.5 C20 20.5 23 23 22.4 25.6 L15.4 31.2 L13.8 30.2 L17 25.8 C15 25 14.6 22.6 15.5 20.5 Z"/><path d="M38.5 18.5 C44 17.5 48.5 21 48.2 24.4 L46.8 30.6 L45 30.4 L44.6 27.4 C40.5 27 37.8 23.5 38.5 18.5 Z"/><path d="M14.6 30.8 L10.6 35.6 M21 26.6 L18.4 31.8 L14.6 36.2 M45.9 30.5 L41.6 34.8 M43.8 26.4 L42.6 31.6 L38.4 34.4" fill="none" stroke-width="1.35"/><path d="M10.6 35.6 l-1.2 1 M14.6 36.2 l-1.2 0.9 M41.6 34.8 l-1.4 0.6 M38.4 34.4 l-1.4 0.4" fill="none" stroke-width="2.2"/></g></symbol></defs><g class="sg" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><use href="#rdeer" x="0" y="4" style="--ld:0s"/><use href="#rdeer" x="60" y="8" style="--ld:0.15s"/><use href="#rdeer" x="120" y="6" style="--ld:0.3s"/><path d="M154 30 C120 24 80 30 22 25 M154 33 C120 30 90 34 82 31" fill="none" stroke-width=".9" opacity=".8"/>
-<path d="M228 31 C226 20 232 12 238.5 13.5 C245 15 247 25 243 32 Z"/>
-<path d="M236.5 13.5 l1.5 -4.5 l2.5 4.2" fill="none" stroke-width="1.4"/>
-<ellipse cx="214" cy="27" rx="9.5" ry="10"/>
-<circle cx="209.5" cy="14" r="5.4"/>
-<path d="M204.6 10.6 C206 4.4 213 2 219 5.2 C223.4 7.6 226.6 11.4 228.6 15.6 C225.6 13 221 11 215.8 10.6 Z"/><rect x="203.4" y="10" width="13.2" height="3.4" rx="1.7"/>
-<circle cx="228.2" cy="16.6" r="2.3"/>
-<path d="M205 15.5 C203.6 22.5 209 26.5 214.5 22.6 C213 19.6 212 17.4 211.2 15.6 Z"/>
-<path d="M207 25 L196 30" fill="none" stroke-width="2.6"/>
-<path d="M184 34.5 L238 34.5 C243.5 34.5 247 29 247 22.5 L251.5 22.5 C251.5 35 245.5 46.5 232.5 46.5 L193 46.5 C186.5 46.5 182.5 42 184 34.5 Z"/>
-<path d="M174 54.5 L239 54.5 C247 54.5 251 50.5 251 46 M174 54.5 C168 54.5 166.5 48 171.5 47 C175 46.4 176 49.6 173.8 50.5 M197 46.5 L195 54.5 M229 46.5 L231 54.5" fill="none" stroke-width="2"/></g><circle class="rnose" cx="0.9" cy="13.6" r="1.9" fill="#E53935"/><g class="trail">${[0,1,2,3,4,5].map(k=>`<circle cx="${256+k*7}" cy="${44+((k%2)?-4:3)}" r="${2.4-k*.3}" fill="#FFE9A8" style="animation-delay:${k*.12}s"/>`).join("")}</g></svg>`;
-    (document.querySelector(".bgfx")||document.body.firstChild).after(s);
-  }
-  const fly=()=>{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.style.top=(8+Math.random()*22)+"vh";s.classList.remove("fly");void s.offsetWidth;s.classList.add("fly");};
-  setTimeout(fly,5000);santaT=setInterval(fly,45000);
-}
-/* Temas de temporada bloqueados por ahora. Para reactivar en diciembre: SEASONS_ENABLED=true y quitar display:none del bloque Temporada en Ajustes */
-const SEASONS_ENABLED=true;
+/* Tema de temporada: Año Nuevo (ano-nuevo.js). Quien tenía Navidad encendida pasa solo a este */
+if(AJ.season==="xmas"){AJ.season="nye";saveAJ();}
 function applySeason(){
-  const on=SEASONS_ENABLED&&AJ.season==="xmas";document.body.classList.toggle("xmas",on);
-  let sn=document.getElementById("snow");
-  if(on&&!sn){
-    sn=document.createElement("div");sn.id="snow";sn.setAttribute("aria-hidden","true");
-    let s="";for(let i=0;i<26;i++){const x=Math.random()*100,d=9+Math.random()*10,w=-Math.random()*20,z=3+Math.random()*5,sw=10+Math.random()*30;
-      s+=`<i style="left:${x.toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${d.toFixed(1)}s,${(3+Math.random()*3).toFixed(1)}s;animation-delay:${w.toFixed(1)}s,${w.toFixed(1)}s;--sw:${sw.toFixed(0)}px"></i>`;}
-    sn.innerHTML=s;(document.querySelector(".bgfx")||document.body.firstChild).after(sn);
-  }else if(!on&&sn)sn.remove();
-  setTimeout(()=>garlands(on),60);santa(on);
+  document.body.classList.toggle("nye",AJ.season==="nye"&&typeof anoNuevo!=="undefined");
   document.querySelectorAll("#setSeason button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(AJ.season||"none"))));
+  render();fiesta("mesa")||(typeof anoNuevo!=="undefined"&&anoNuevo.recoge());
 }
 $("setSeason").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;AJ.season=b.dataset.v;saveAJ();applySeason();});
 applySeason();
@@ -2525,7 +2421,8 @@ showView();render();
     raf=requestAnimationFrame(frame);
     if(document.hidden||t-last<33)return;last=t;
     if(getComputedStyle(cv).display==="none")return;
-    const rt=document.documentElement.getAttribute("data-theme"),dk=rt==="dark"||(rt!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+    const dk=oscuro();
+    if(fiesta("fondo",ctx,t,W,H,G,dpr,dk))return;
     if(!hoja||oscura!==dk)sella(dk);
     ctx.clearRect(0,0,cv.width,cv.height);
     const s=t/1000,cols=Math.ceil(W/G)+1,rows=Math.ceil(H/G)+1,l=hoja.height;

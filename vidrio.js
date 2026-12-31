@@ -33,7 +33,7 @@ const NO_FOTO = ".topbar,.thumb,.garland,.subtabs b";   // lo que se queda fijo 
 // tinte: color y cuánto tapa al centro. orilla: cuánto tapa en el canto. alfa: lo mismo en las piezas sueltas (centro, canto)
 // lente: color de la letra. marca: brillo de la lente. luz: línea, brillo, borde y sombra
 const TONO = {
-  claro: {tinte: [1, 1, 1, .66], orilla: .22, alfa: [.2, .78], letra: [.118, .133, .173], lente: [.039, .333, .216], marca: [1, 1, 1, .5], luz: [1, .75, .15, .24],
+  claro: {tinte: [1, 1, 1, .66], orilla: .22, alfa: [.2, .78], letra: [.118, .133, .173], lente: [.118, .133, .173], marca: [1, 1, 1, .5], luz: [1, .75, .15, .24],
     red: "30,36,50", linea: .06, manchas: [[.55, .38, .15, .8, "175,195,215", .4], [.5, .32, .9, .97, "200,205,215", .5]]},
   oscuro: {tinte: [.16, .16, .175, .75], orilla: .3, alfa: [.3, .85], letra: [.933, .918, .965], lente: [.357, .89, .643], marca: [1, 1, 1, .1], luz: [.85, .28, 0, .5],
     red: "255,255,255", linea: .05, manchas: [[.55, .38, .08, .04, "90,110,140", .35], [.5, .32, .9, .97, "120,120,135", .3]]}
